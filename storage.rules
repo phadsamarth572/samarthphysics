@@ -1,0 +1,32 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedAdmin() {
+      return isSignedIn() && (
+        (request.auth.token.email_verified == true && request.auth.token.email == 'phadsayas813@gmail.com') ||
+        (request.auth.token.firebase.sign_in_provider == 'password' &&
+          request.auth.token.email.matches('^[^@]+@admin\\.spw\\.internal$'))
+      );
+    }
+
+    match /studyMaterials/{classFolder}/{fileName} {
+      allow read: if isSignedIn();
+      allow create, update: if isVerifiedAdmin()
+        && request.resource != null
+        && request.resource.size > 0
+        && request.resource.size <= 15 * 1024 * 1024
+        && request.resource.contentType == 'application/pdf'
+        && classFolder.matches('^class_(?:[1-9]|1[0-2])$')
+        && fileName.matches('^.+\\.pdf$');
+      allow delete: if isVerifiedAdmin();
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

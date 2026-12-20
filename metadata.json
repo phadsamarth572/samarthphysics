@@ -1,0 +1,8 @@
+{
+  "name": "SAMARTH PHYSICS WALLAH",
+  "description": "CBSE Class 1 to Class 12 Physics educational platform with English and Marathi language support, interactive physics simulations, student progress tracking, and admin management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

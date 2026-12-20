@@ -1,0 +1,927 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Registered student profile storing CBSE class level, language preference, and verified identity or admin-assigned User ID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "rollNumber": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 4,
+          "pattern": "^\\d{4}$",
+          "description": "Unique admin-assigned 4-digit roll number (1000-9999)."
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "pendingEmailChange": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "pendingEmailRequestedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "pendingEmailRequestedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "passwordResetRequired": {
+          "type": "boolean"
+        },
+        "passwordResetRequestedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "passwordResetRequestedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "classLevel": {
+          "type": "integer",
+          "description": "CBSE Class from 1 to 12"
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "mr"],
+          "minLength": 2,
+          "maxLength": 2
+        },
+        "schoolName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "inactive"],
+          "minLength": 6,
+          "maxLength": 8
+        },
+        "role": {
+          "type": "string",
+          "enum": ["student"],
+          "minLength": 7,
+          "maxLength": 7
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "fullName", "classLevel", "language", "role", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Verified administrator account record identified by Admin ID or verified owner email.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "adminId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "createdAt"]
+    },
+    "AdminBootstrap": {
+      "title": "AdminBootstrap",
+      "description": "Immutable one-time initialization marker locking initial Admin ID claim.",
+      "type": "object",
+      "properties": {
+        "claimed": { "type": "boolean" },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["claimed", "ownerUid", "createdAt"]
+    },
+    "Chapter": {
+      "title": "Chapter",
+      "description": "Admin-published bilingual CBSE Physics chapter for Classes 1 to 12.",
+      "type": "object",
+      "properties": {
+        "classLevel": {
+          "type": "integer"
+        },
+        "titleEn": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "titleMr": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "summaryEn": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1000
+        },
+        "summaryMr": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1000
+        },
+        "topicTag": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "formula": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "durationMins": {
+          "type": "integer"
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["classLevel", "titleEn", "titleMr", "summaryEn", "summaryMr", "topicTag", "formula", "durationMins", "authorId", "createdAt", "updatedAt"]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Student chapter practice quiz attempt and score record.",
+      "type": "object",
+      "properties": {
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "classLevel": {
+          "type": "integer"
+        },
+        "chapterId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "chapterTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "score": {
+          "type": "integer"
+        },
+        "totalQuestions": {
+          "type": "integer"
+        },
+        "correctCount": {
+          "type": "integer"
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "mr"],
+          "minLength": 2,
+          "maxLength": 2
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["studentId", "studentName", "classLevel", "chapterId", "chapterTitle", "score", "totalQuestions", "correctCount", "language", "createdAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Bilingual CBSE Physics notice posted by Admin.",
+      "type": "object",
+      "properties": {
+        "titleEn": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "titleMr": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "bodyEn": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 800
+        },
+        "bodyMr": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 800
+        },
+        "targetClass": {
+          "type": "integer"
+        },
+        "languageScope": {
+          "type": "string",
+          "enum": ["en", "mr", "both"],
+          "minLength": 2,
+          "maxLength": 4
+        },
+        "publishDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "expiryDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "pinned": {
+          "type": "boolean"
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["titleEn", "titleMr", "bodyEn", "bodyMr", "targetClass", "authorId", "createdAt"]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Student or parent contact inquiry submitted via the Contact section, with admin status & reply.",
+      "type": "object",
+      "properties": {
+        "senderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "classLevel": {
+          "type": "integer"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "resolved"],
+          "minLength": 7,
+          "maxLength": 8
+        },
+        "adminReply": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "repliedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["senderId", "fullName", "email", "classLevel", "message", "createdAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Daily attendance sheet keyed by classLevel and date (YYYY-MM-DD) to prevent duplicates.",
+      "type": "object",
+      "properties": {
+        "classLevel": { "type": "integer" },
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "presentIds": { "type": "array" },
+        "absentIds": { "type": "array" },
+        "presentCount": { "type": "integer" },
+        "absentCount": { "type": "integer" },
+        "markedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classLevel", "date", "presentIds", "absentIds", "presentCount", "absentCount", "markedBy", "createdAt", "updatedAt"]
+    },
+    "HomeworkRecord": {
+      "title": "HomeworkRecord",
+      "description": "Class-specific homework assignment managed by Admin.",
+      "type": "object",
+      "properties": {
+        "classLevel": { "type": "integer" },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "description": { "type": "string", "minLength": 5, "maxLength": 1500 },
+        "dueDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classLevel", "subject", "title", "description", "dueDate", "authorId", "createdAt", "updatedAt"]
+    },
+    "ExamRecord": {
+      "title": "ExamRecord",
+      "description": "CBSE examination definition with subject max-marks configuration and publish flag.",
+      "type": "object",
+      "properties": {
+        "examName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "examDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "classLevel": { "type": "integer" },
+        "subjects": { "type": "array" },
+        "resultsPublished": { "type": "boolean" },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["examName", "examDate", "classLevel", "subjects", "resultsPublished", "authorId", "createdAt", "updatedAt"]
+    },
+    "ResultRecord": {
+      "title": "ResultRecord",
+      "description": "Student subject-wise exam marks, calculated percentage, class rank, and publication state.",
+      "type": "object",
+      "properties": {
+        "examId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "examName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "examDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "classLevel": { "type": "integer" },
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "subjectMarks": { "type": "array" },
+        "totalObtained": { "type": "number" },
+        "totalMax": { "type": "number" },
+        "percentage": { "type": "number" },
+        "rank": { "type": "integer" },
+        "published": { "type": "boolean" },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["examId", "examName", "examDate", "classLevel", "studentId", "studentName", "subjectMarks", "totalObtained", "totalMax", "percentage", "rank", "published", "authorId", "createdAt", "updatedAt"]
+    },
+    "StudyMaterialRecord": {
+      "title": "StudyMaterialRecord",
+      "description": "Class, subject, chapter & medium PDF notes and study materials stored free in Firestore (inline or chunked) or via external/Google Drive PDF link.",
+      "type": "object",
+      "properties": {
+        "classLevel": { "type": "integer" },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "chapter": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "medium": { "type": "string", "enum": ["en", "mr"], "minLength": 2, "maxLength": 2 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 500 },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "fileSizeBytes": { "type": "integer" },
+        "storagePath": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "downloadUrl": { "type": "string", "maxLength": 1000 },
+        "pdfBase64": { "type": "string", "maxLength": 950000 },
+        "chunkCount": { "type": "integer" },
+        "externalUrl": { "type": "string", "maxLength": 500 },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classLevel", "subject", "title", "description", "fileName", "fileSizeBytes", "authorId", "createdAt", "updatedAt"]
+    },
+    "StudyMaterialChunk": {
+      "title": "StudyMaterialChunk",
+      "description": "Ordered base64 PDF chunk stored under /studyMaterials/{materialId}/chunks for free multi-MB PDF uploads without Firebase Storage.",
+      "type": "object",
+      "properties": {
+        "index": { "type": "integer" },
+        "data": { "type": "string", "minLength": 1, "maxLength": 750000 },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["index", "data", "authorId", "createdAt"]
+    },
+    "TutorChatSession": {
+      "title": "TutorChatSession",
+      "description": "Private per-student Samarth AI Physics Tutor chat history session.",
+      "type": "object",
+      "properties": {
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "classLevel": { "type": "integer" },
+        "language": {
+          "type": "string",
+          "enum": ["en", "mr"],
+          "minLength": 2,
+          "maxLength": 2
+        },
+        "chapterTitle": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "messages": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "classLevel", "language", "chapterTitle", "title", "messages", "createdAt", "updatedAt"]
+    },
+    "TutorNoteRecord": {
+      "title": "TutorNoteRecord",
+      "description": "AI-generated chapter Physics smart notes saved privately by a student.",
+      "type": "object",
+      "properties": {
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "classLevel": { "type": "integer" },
+        "chapterTitle": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "topic": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "noteFormat": {
+          "type": "string",
+          "enum": ["short", "detailed", "formulas", "definitions", "exam"],
+          "minLength": 4,
+          "maxLength": 12
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "mr"],
+          "minLength": 2,
+          "maxLength": 2
+        },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "summary": { "type": "string", "minLength": 2, "maxLength": 1500 },
+        "sections": { "type": "array" },
+        "formulas": { "type": "array" },
+        "definitions": { "type": "array" },
+        "examTips": { "type": "array" },
+        "everydayExamples": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "classLevel", "chapterTitle", "topic", "noteFormat", "language", "title", "summary", "sections", "formulas", "definitions", "examTips", "createdAt", "updatedAt"]
+    },
+    "TutorQuizRecord": {
+      "title": "TutorQuizRecord",
+      "description": "Completed AI-generated Physics MCQ quiz attempt and topic breakdown saved privately per student.",
+      "type": "object",
+      "properties": {
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "classLevel": { "type": "integer" },
+        "chapterTitle": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "difficulty": {
+          "type": "string",
+          "enum": ["easy", "medium", "hard"],
+          "minLength": 4,
+          "maxLength": 6
+        },
+        "totalQuestions": { "type": "integer" },
+        "correctCount": { "type": "integer" },
+        "score": { "type": "integer" },
+        "language": {
+          "type": "string",
+          "enum": ["en", "mr"],
+          "minLength": 2,
+          "maxLength": 2
+        },
+        "timedMode": { "type": "boolean" },
+        "timeTakenSeconds": { "type": "integer" },
+        "weakTopics": { "type": "array" },
+        "questions": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "classLevel", "chapterTitle", "difficulty", "totalQuestions", "correctCount", "score", "language", "timedMode", "timeTakenSeconds", "weakTopics", "questions", "createdAt"]
+    },
+    "OnlineExamination": {
+      "title": "OnlineExamination",
+      "description": "Timed online Physics examination configured by Admin with schedule, negative marking, publish state, and server-sealed answer key.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "classLevel": { "type": "integer" },
+        "chapterTopic": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "examDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "startTime": { "type": "string", "minLength": 5, "maxLength": 5, "pattern": "^\\d{2}:\\d{2}$" },
+        "durationMinutes": { "type": "integer" },
+        "totalMarks": { "type": "number" },
+        "negativeMarksPerWrong": { "type": "number" },
+        "instructions": { "type": "string", "maxLength": 3000 },
+        "isPublished": { "type": "boolean" },
+        "resultsPublished": { "type": "boolean" },
+        "questionCount": { "type": "integer" },
+        "sealedAnswerKey": { "type": "string", "maxLength": 200000 },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "classLevel", "chapterTopic", "examDate", "startTime", "durationMinutes", "totalMarks", "negativeMarksPerWrong", "instructions", "isPublished", "resultsPublished", "questionCount", "authorId", "createdAt", "updatedAt"]
+    },
+    "OnlineExamQuestion": {
+      "title": "OnlineExamQuestion",
+      "description": "Admin-only examination question containing correctOption and explanation.",
+      "type": "object",
+      "properties": {
+        "questionId": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "serialNumber": { "type": "integer" },
+        "orderIndex": { "type": "integer" },
+        "questionText": { "type": "string", "minLength": 2, "maxLength": 2500 },
+        "options": { "type": "object" },
+        "correctOption": { "type": "string", "enum": ["A", "B", "C", "D"], "minLength": 1, "maxLength": 1 },
+        "marks": { "type": "number" },
+        "explanation": { "type": "string", "maxLength": 2000 },
+        "imageDataUrl": { "type": "string", "maxLength": 500000 },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["questionId", "serialNumber", "orderIndex", "questionText", "options", "correctOption", "marks", "authorId", "createdAt", "updatedAt"]
+    },
+    "StudentExamQuestion": {
+      "title": "StudentExamQuestion",
+      "description": "Sanitized examination question readable by students during an active published exam (omits correctOption and explanation).",
+      "type": "object",
+      "properties": {
+        "questionId": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "serialNumber": { "type": "integer" },
+        "orderIndex": { "type": "integer" },
+        "questionText": { "type": "string", "minLength": 2, "maxLength": 2500 },
+        "options": { "type": "object" },
+        "marks": { "type": "number" },
+        "imageDataUrl": { "type": "string", "maxLength": 500000 },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["questionId", "serialNumber", "orderIndex", "questionText", "options", "marks", "authorId", "createdAt", "updatedAt"]
+    },
+    "OnlineExamAttempt": {
+      "title": "OnlineExamAttempt",
+      "description": "Student attempt state with server-validated 3-strike lock counter, start timestamp, and unlock metadata.",
+      "type": "object",
+      "properties": {
+        "examId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "examTitle": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "classLevel": { "type": "integer" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "studentUserId": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["in_progress", "locked", "submitted"], "minLength": 6, "maxLength": 12 },
+        "isLocked": { "type": "boolean" },
+        "violationCount": { "type": "integer" },
+        "totalViolationsCount": { "type": "integer" },
+        "lockReason": { "type": "string", "maxLength": 300 },
+        "lockedAtMs": { "type": "integer" },
+        "unlockedByUid": { "type": "string", "maxLength": 128 },
+        "unlockedByLabel": { "type": "string", "maxLength": 160 },
+        "unlockedAtMs": { "type": "integer" },
+        "startedAtMs": { "type": "integer" },
+        "submittedAtMs": { "type": "integer" },
+        "extraTimeMinutes": { "type": "integer" },
+        "extraTimeGrantedByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "extraTimeGrantedAtMs": { "type": "integer" },
+        "markedQuestionIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["examId", "examTitle", "classLevel", "studentId", "studentName", "status", "isLocked", "violationCount", "totalViolationsCount", "startedAtMs", "markedQuestionIds", "createdAt", "updatedAt"]
+    },
+    "OnlineExamAnswer": {
+      "title": "OnlineExamAnswer",
+      "description": "Auto-saved per-question student response during an unlocked examination attempt.",
+      "type": "object",
+      "properties": {
+        "attemptId": { "type": "string", "minLength": 1, "maxLength": 200, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "examId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "questionId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "selectedOption": { "type": "string", "enum": ["", "A", "B", "C", "D"], "maxLength": 1 },
+        "markedForReview": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["attemptId", "examId", "studentId", "questionId", "selectedOption", "markedForReview", "updatedAt"]
+    },
+    "OnlineExamViolation": {
+      "title": "OnlineExamViolation",
+      "description": "Recorded navigation or fullscreen violation event during an online examination.",
+      "type": "object",
+      "properties": {
+        "attemptId": { "type": "string", "minLength": 1, "maxLength": 200, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "examId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "examTitle": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "studentUserId": { "type": "string", "maxLength": 40 },
+        "classLevel": { "type": "integer" },
+        "violationNumber": { "type": "integer" },
+        "reason": { "type": "string", "minLength": 2, "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["attemptId", "examId", "examTitle", "studentId", "studentName", "classLevel", "violationNumber", "reason", "createdAt"]
+    },
+    "OnlineExamUnlockLog": {
+      "title": "OnlineExamUnlockLog",
+      "description": "Immutable admin audit log recording when and by whom a locked examination attempt was unlocked.",
+      "type": "object",
+      "properties": {
+        "attemptId": { "type": "string", "minLength": 1, "maxLength": 200, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "examId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "examTitle": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "studentUserId": { "type": "string", "maxLength": 40 },
+        "classLevel": { "type": "integer" },
+        "violationCountAtLock": { "type": "integer" },
+        "lockReason": { "type": "string", "maxLength": 300 },
+        "unlockedByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "unlockedByLabel": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "adminNote": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["attemptId", "examId", "examTitle", "studentId", "studentName", "classLevel", "violationCountAtLock", "lockReason", "unlockedByUid", "unlockedByLabel", "createdAt"]
+    },
+    "OnlineExamResult": {
+      "title": "OnlineExamResult",
+      "description": "Auto-graded student online examination result; readable by students only after Admin sets published=true.",
+      "type": "object",
+      "properties": {
+        "attemptId": { "type": "string", "minLength": 1, "maxLength": 200, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "examId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "examTitle": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "examDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "classLevel": { "type": "integer" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "studentUserId": { "type": "string", "maxLength": 40 },
+        "totalMarks": { "type": "number" },
+        "marksObtained": { "type": "number" },
+        "negativeDeducted": { "type": "number" },
+        "correctCount": { "type": "integer" },
+        "wrongCount": { "type": "integer" },
+        "unansweredCount": { "type": "integer" },
+        "percentage": { "type": "number" },
+        "published": { "type": "boolean" },
+        "breakdown": { "type": "array" },
+        "submittedAtMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["attemptId", "examId", "examTitle", "examDate", "classLevel", "studentId", "studentName", "totalMarks", "marksObtained", "negativeDeducted", "correctCount", "wrongCount", "unansweredCount", "percentage", "published", "breakdown", "submittedAtMs", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Student profile records isolated by userId (owner or admin only)."
+    },
+    "/users/{userId}/tutorChats/{chatId}": {
+      "schema": { "$ref": "#/entities/TutorChatSession" },
+      "description": "Private AI Physics Tutor conversations isolated strictly to owner student."
+    },
+    "/users/{userId}/tutorNotes/{noteId}": {
+      "schema": { "$ref": "#/entities/TutorNoteRecord" },
+      "description": "Private AI Physics Smart Notes saved by owner student."
+    },
+    "/users/{userId}/tutorQuizzes/{quizId}": {
+      "schema": { "$ref": "#/entities/TutorQuizRecord" },
+      "description": "Private AI Physics MCQ quiz history and weak-topic performance isolated to owner student."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin directory controlling curriculum & school management writes."
+    },
+    "/chapters/{chapterId}": {
+      "schema": { "$ref": "#/entities/Chapter" },
+      "description": "Admin-published CBSE Physics chapters across Classes 1 to 12."
+    },
+    "/quizAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuizAttempt" },
+      "description": "Student quiz attempts and scores scoped by studentId or admin."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Published CBSE notices readable by students and public, writable by admin only."
+    },
+    "/noticeDrafts/{draftId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Unpublished notice drafts readable and writable strictly by verified admins."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/Inquiry" },
+      "description": "Contact and admission inquiries readable by sender or admin, updatable only by admin."
+    },
+    "/attendance/{attendanceId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Daily class attendance sheets keyed by classLevel_YYYY-MM-DD (admin only)."
+    },
+    "/homework/{homeworkId}": {
+      "schema": { "$ref": "#/entities/HomeworkRecord" },
+      "description": "Class homework assignments readable by signed-in students and admins, writable by admin only."
+    },
+    "/exams/{examId}": {
+      "schema": { "$ref": "#/entities/ExamRecord" },
+      "description": "Examinations created by admins across Classes 1 to 12."
+    },
+    "/results/{resultId}": {
+      "schema": { "$ref": "#/entities/ResultRecord" },
+      "description": "Student exam marks and ranked results; students may read only their own published results."
+    },
+    "/studyMaterials/{materialId}": {
+      "schema": { "$ref": "#/entities/StudyMaterialRecord" },
+      "description": "PDF notes and study materials readable by signed-in students and admins, writable by admin only."
+    },
+    "/studyMaterials/{materialId}/chunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/StudyMaterialChunk" },
+      "description": "Chunked base64 PDF segments enabling free multi-MB PDF storage inside Firestore."
+    },
+    "/onlineExaminations/{examId}": {
+      "schema": { "$ref": "#/entities/OnlineExamination" },
+      "description": "Online Physics examinations created by admins; students read only published exams."
+    },
+    "/onlineExaminations/{examId}/questions/{questionId}": {
+      "schema": { "$ref": "#/entities/OnlineExamQuestion" },
+      "description": "Admin-only examination questions containing correctOption and solution explanations."
+    },
+    "/onlineExaminations/{examId}/studentQuestions/{questionId}": {
+      "schema": { "$ref": "#/entities/StudentExamQuestion" },
+      "description": "Sanitized examination questions readable by students during published exams without answers."
+    },
+    "/onlineExamAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/OnlineExamAttempt" },
+      "description": "Per-student online exam attempts with server-validated 3-strike lock state."
+    },
+    "/onlineExamAnswers/{answerId}": {
+      "schema": { "$ref": "#/entities/OnlineExamAnswer" },
+      "description": "Auto-saved per-question responses locked against student edits once attempt is locked or submitted."
+    },
+    "/onlineExamViolations/{violationId}": {
+      "schema": { "$ref": "#/entities/OnlineExamViolation" },
+      "description": "Immutable violation events recorded per strike for Admin review."
+    },
+    "/onlineExamUnlockLogs/{logId}": {
+      "schema": { "$ref": "#/entities/OnlineExamUnlockLog" },
+      "description": "Immutable audit log of Admin unlock actions."
+    },
+    "/onlineExamResults/{attemptId}": {
+      "schema": { "$ref": "#/entities/OnlineExamResult" },
+      "description": "Auto-graded results visible to students only after Admin publication."
+    }
+  }
+}
